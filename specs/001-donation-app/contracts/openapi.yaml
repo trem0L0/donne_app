@@ -1,0 +1,138 @@
+openapi: 3.0.1
+info:
+  title: Donne Donation App - Minimal API
+  version: 0.1.0
+servers:
+  - url: http://localhost:4000
+paths:
+  /api/campaigns:
+    post:
+      summary: Create campaign (association admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                description:
+                  type: string
+                suggested_amounts:
+                  type: array
+                  items:
+                    type: number
+                currency:
+                  type: string
+      responses:
+        '201':
+          description: Created
+  /api/campaigns/{id}:
+    get:
+      summary: Campaign details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+  /api/campaigns/{id}/qr:
+    post:
+      summary: Generate QR for campaign
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                amount:
+                  type: number
+      responses:
+        '200':
+          description: Returns QR image (PNG or data URL)
+  /api/donations:
+    post:
+      summary: Create donation (returns donation object and receipt link when available)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [campaign_id, amount]
+              properties:
+                campaign_id:
+                  type: string
+                amount:
+                  type: number
+                donor_name:
+                  type: string
+                donor_email:
+                  type: string
+                payment_token:
+                  type: string
+      responses:
+        '200':
+          description: Donation created or payment initiated
+  /api/donations/{id}:
+    get:
+      summary: Donation status and receipt link
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+  /api/donations:
+    get:
+      summary: Query donations (e.g., by donor_email)
+      parameters:
+        - name: donor_email
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+  /api/receipts/{donationId}.pdf:
+    get:
+      summary: Download receipt PDF
+      parameters:
+        - name: donationId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: PDF file
+
+components:
+  schemas:
+    Donation:
+      type: object
+      properties:
+        id:
+          type: string
+        campaign_id:
+          type: string
+        amount:
+          type: number
+        currency:
+          type: string
+        status:
+          type: string
