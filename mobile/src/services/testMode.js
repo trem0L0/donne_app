@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import mockAuth from './mockAuth';
-const tokenStore = require('./tokenStore.async').default;
+import tokenStore from './tokenStore.async';
 
 const TEST_FLAG_KEY = 'donne:test:enabled';
 

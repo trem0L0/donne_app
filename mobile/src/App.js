@@ -4,7 +4,7 @@ import DonorCameraScreen from './screens/DonorCameraScreen';
 import DonationSheet from './screens/DonationSheet';
 import AuthLogin from './screens/AuthLogin';
 import AuthRegister from './screens/AuthRegister';
-const tokenStore = require('./services/tokenStore.async').default;
+import tokenStore from './services/tokenStore.async';
 import mockAuth from './services/mockAuth';
 import testMode from './services/testMode';
 import TestModeScreen from './screens/TestModeScreen';
